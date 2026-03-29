@@ -44,7 +44,7 @@ def save_result(room):
         RESULTS_PATH.write_text("[]", encoding="utf-8")
 
     current = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
-    players = sorted(room["players"].values(), key=lambda item: (-item["score"], item["name"].lower()))
+    players = sorted(room["players"].values(), key=lambda item: (-item["score"], item.get("completedAt") or float('inf'), item["name"].lower()))
     current.append(
         {
             "roomCode": room["code"],
@@ -57,7 +57,7 @@ def save_result(room):
 
 
 def ordered_players(room):
-    return sorted(room["players"].values(), key=lambda item: (-item["score"], item["name"].lower()))
+    return sorted(room["players"].values(), key=lambda item: (-item["score"], item.get("completedAt") or float('inf'), item["name"].lower()))
 
 
 def build_player(player_id, name, role):

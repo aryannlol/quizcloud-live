@@ -18,6 +18,23 @@ if (roomFromQuery && state.roomCode && state.roomCode.toUpperCase() !== roomFrom
   state.playerId = "";
 }
 
+const toggleDarkMode = () => {
+  const isDark = document.body.getAttribute('data-theme') === 'dark';
+  document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+};
+
+const setupTheme = () => {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    document.body.setAttribute('data-theme', savedTheme);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.body.setAttribute('data-theme', 'dark');
+  }
+};
+
+setupTheme();
+
 const els = {
   joinView: document.getElementById("join-view"),
   playerView: document.getElementById("player-view"),
@@ -38,6 +55,7 @@ const els = {
   playerQuestionProgress: document.getElementById("player-question-progress"),
   playerStatus: document.getElementById("player-status"),
   playerQuestionTimer: document.getElementById("player-question-timer"),
+  playerTimerBar: document.getElementById("player-timer-bar"),
   playerQuestionText: document.getElementById("player-question-text"),
   playerOptionsGrid: document.getElementById("player-options-grid"),
   playerFeedback: document.getElementById("player-feedback"),
@@ -46,17 +64,30 @@ const els = {
   podiumList: document.getElementById("podium-list"),
   resultsPlayerCount: document.getElementById("results-player-count"),
   resultsLeaderboard: document.getElementById("results-leaderboard"),
-  resultsPrimaryBtn: document.getElementById("results-primary-btn")
+  resultsPrimaryBtn: document.getElementById("results-primary-btn"),
+  themeToggle: document.getElementById("theme-toggle")
 };
+
+if (els.themeToggle) {
+  els.themeToggle.addEventListener("click", toggleDarkMode);
+}
 
 const request = async (url, options = {}) => {
   const response = await fetch(url, {
     headers: { "Content-Type": "application/json" },
     ...options
   });
-  const data = await response.json();
+  const raw = await response.text();
+  let data = null;
+  try {
+    data = raw ? JSON.parse(raw) : null;
+  } catch (_error) {
+    throw new Error(
+      `API returned non-JSON response (${response.status}). Check backend URL / Netlify redirects.\n${raw.slice(0, 140)}`
+    );
+  }
   if (!response.ok) {
-    throw new Error(data.error || "Request failed");
+    throw new Error(data?.error || `Request failed (${response.status})`);
   }
   return data;
 };
@@ -166,10 +197,27 @@ const stopCountdown = () => {
 const renderCountdown = (question) => {
   stopCountdown();
   let timeLeft = question.timeLeft ?? 0;
+  const initialTime = 20; // assuming 20 seconds is standard max
   els.playerQuestionTimer.textContent = `${timeLeft}s`;
+  
+  if (els.playerTimerBar) {
+    els.playerTimerBar.style.width = `${(timeLeft / initialTime) * 100}%`;
+    els.playerTimerBar.className = 'timer-bar';
+    if (timeLeft <= 5) els.playerTimerBar.classList.add('danger');
+    else if (timeLeft <= 10) els.playerTimerBar.classList.add('warning');
+  }
+
   state.countdownId = setInterval(() => {
     timeLeft -= 1;
     els.playerQuestionTimer.textContent = `${Math.max(timeLeft, 0)}s`;
+    
+    if (els.playerTimerBar) {
+       const percentage = Math.max((timeLeft / initialTime) * 100, 0);
+       els.playerTimerBar.style.width = `${percentage}%`;
+       if (timeLeft <= 5) els.playerTimerBar.className = 'timer-bar danger';
+       else if (timeLeft <= 10) els.playerTimerBar.className = 'timer-bar warning';
+    }
+
     if (timeLeft <= 0) {
       stopCountdown();
     }
@@ -193,6 +241,20 @@ const renderLeaderboard = (container, players) => {
   });
 };
 
+const triggerConfetti = () => {
+  const duration = 3 * 1000;
+  const animationEnd = Date.now() + duration;
+  const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+  const randomInRange = (min, max) => Math.random() * (max - min) + min;
+  const interval = setInterval(function() {
+    const timeLeft = animationEnd - Date.now();
+    if (timeLeft <= 0) return clearInterval(interval);
+    const particleCount = 50 * (timeLeft / duration);
+    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+  }, 250);
+};
+
 const renderResults = (payload) => {
   const players = payload.players.filter((player) => player.role === "player");
   els.resultsTitle.textContent = payload.quizTitle || "Quiz Finished";
@@ -202,18 +264,21 @@ const renderResults = (payload) => {
   els.resultsPlayerCount.textContent = `${players.length} player${players.length === 1 ? "" : "s"}`;
   els.podiumList.innerHTML = "";
 
-  ["1st Place", "2nd Place", "3rd Place"].forEach((label, index) => {
+  if (!state.resultsVisible) {
+    state.resultsVisible = true;
+    triggerConfetti();
+  }
+
+  ["#1", "#2", "#3"].forEach((label, index) => {
     const player = players[index];
-    if (!player) {
-      return;
-    }
+    if (!player) return;
     const card = document.createElement("div");
-    card.className = `podium-item${index === 0 ? " first" : ""}`;
+    const positionClass = index === 0 ? "first" : index === 1 ? "second" : "third";
+    card.className = `podium-item ${positionClass}`;
     card.innerHTML = `
-      <div>
-        <div class="podium-rank">${label}</div>
-        <strong>${player.name}</strong>
-      </div>
+      <div class="podium-avatar">👤</div>
+      <div class="podium-name">${player.name}</div>
+      <div class="podium-rank">${label}</div>
       <div class="podium-score">${player.score} pts</div>
     `;
     els.podiumList.appendChild(card);

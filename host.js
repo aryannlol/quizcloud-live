@@ -6,6 +6,23 @@ const state = {
   finalResults: null
 };
 
+const toggleDarkMode = () => {
+  const isDark = document.body.getAttribute('data-theme') === 'dark';
+  document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+};
+
+const setupTheme = () => {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    document.body.setAttribute('data-theme', savedTheme);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.body.setAttribute('data-theme', 'dark');
+  }
+};
+
+setupTheme();
+
 const els = {
   hostSetupView: document.getElementById("host-setup-view"),
   hostView: document.getElementById("host-view"),
@@ -47,8 +64,13 @@ const els = {
   resultsPlayerCount: document.getElementById("results-player-count"),
   resultsLeaderboard: document.getElementById("results-leaderboard"),
   exportCsvBtn: document.getElementById("export-csv-btn"),
-  resultsPrimaryBtn: document.getElementById("results-primary-btn")
+  resultsPrimaryBtn: document.getElementById("results-primary-btn"),
+  themeToggle: document.getElementById("theme-toggle")
 };
+
+if (els.themeToggle) {
+  els.themeToggle.addEventListener("click", toggleDarkMode);
+}
 
 const subjectQuestionBank = {
   cloud_devops: [
@@ -168,9 +190,19 @@ const request = async (url, options = {}) => {
     headers: { "Content-Type": "application/json" },
     ...options
   });
-  const data = await response.json();
+  const raw = await response.text();
+  let data = null;
+  try {
+    data = raw ? JSON.parse(raw) : null;
+  } catch (_error) {
+    throw new Error(
+      `API returned non-JSON response (${response.status}). Check backend URL / Netlify redirects.\n${raw.slice(0, 140)}`
+    );
+  }
   if (!response.ok) {
-    throw new Error(data.details ? `${data.error}\n${data.details.join("\n")}` : data.error || "Request failed");
+    throw new Error(
+      data?.details ? `${data.error}\n${data.details.join("\n")}` : data?.error || `Request failed (${response.status})`
+    );
   }
   return data;
 };
@@ -385,6 +417,34 @@ const syncJoinLink = (roomCode) => {
     : "Players can open this dedicated join page directly.";
 };
 
+const triggerConfetti = () => {
+  if (typeof confetti !== 'undefined') {
+    const duration = 4000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+      confetti({
+        particleCount: 5,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ['#d6ff00', '#3b82f6', '#f97316']
+      });
+      confetti({
+        particleCount: 5,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ['#d6ff00', '#3b82f6', '#f97316']
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    }());
+  }
+};
+
 const renderLeaderboard = (container, players) => {
   const activePlayers = players.filter((player) => player.role === "player");
   container.innerHTML = activePlayers.length
@@ -500,18 +560,21 @@ const renderResults = (payload) => {
   els.resultsPlayerCount.textContent = `${activePlayers.length} player${activePlayers.length === 1 ? "" : "s"}`;
   els.podiumList.innerHTML = "";
 
-  ["1st Place", "2nd Place", "3rd Place"].forEach((label, index) => {
+  if (!state.resultsVisible) {
+    state.resultsVisible = true;
+    if (typeof triggerConfetti === "function") triggerConfetti();
+  }
+
+  ["#1", "#2", "#3"].forEach((label, index) => {
     const player = activePlayers[index];
-    if (!player) {
-      return;
-    }
+    if (!player) return;
     const card = document.createElement("div");
-    card.className = `podium-item${index === 0 ? " first" : ""}`;
+    const positionClass = index === 0 ? "first" : index === 1 ? "second" : "third";
+    card.className = `podium-item ${positionClass}`;
     card.innerHTML = `
-      <div>
-        <div class="podium-rank">${label}</div>
-        <strong>${player.name}</strong>
-      </div>
+      <div class="podium-avatar">👤</div>
+      <div class="podium-name">${player.name}</div>
+      <div class="podium-rank">${label}</div>
       <div class="podium-score">${player.score} pts</div>
     `;
     els.podiumList.appendChild(card);
