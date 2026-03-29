@@ -1,0 +1,47 @@
+name: Container CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  docker-build-and-smoke-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build container image
+        run: docker build -t quizcloud:ci .
+
+      - name: Run container
+        run: docker run -d --name quizcloud-test -p 5000:5000 -e PORT=5000 quizcloud:ci
+
+      - name: Wait for app readiness
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/api/health >/dev/null; then
+              echo "App is healthy"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "App did not become healthy in time"
+          docker logs quizcloud-test
+          exit 1
+
+      - name: Validate health payload
+        run: |
+          response=$(curl -fsS http://127.0.0.1:5000/api/health)
+          echo "$response" | grep '"ok":true'
+
+      - name: Cleanup container
+        if: always()
+        run: docker rm -f quizcloud-test || true

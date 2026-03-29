@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+__pycache__
+tmp_extract
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.venv
+venv
+README.md
+specs.md
+Untitled-1.txt

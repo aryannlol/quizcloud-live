@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph Clients
+        H[Host Browser<br/>index.html + host.js]
+        P1[Player Browser/Phone<br/>player.html + player.js]
+        P2[More Players]
+    end
+
+    H <-- REST Polling --> API[Flask App<br/>app.py]
+    P1 <-- REST Polling --> API
+    P2 <-- REST Polling --> API
+
+    API --> MEM[(In-Memory Room State<br/>rooms, players, progress)]
+    API --> RES[(data/results.json<br/>final results)]
+    API --> Q[(data/questions.json<br/>question bank)]
+
+    subgraph DevOps
+        G[GitHub Repo]
+        CI[GitHub Actions CI<br/>compile + API smoke tests]
+        CCI[GitHub Actions Container CI<br/>docker build + health check]
+        IMG[Container Artifact<br/>validated image build]
+        CD[GitHub Actions Deploy<br/>SSH pull + restart service]
+        EC2[AWS EC2 VM<br/>gunicorn + systemd]
+    end
+
+    G --> CI
+    G --> CCI
+    CCI --> IMG
+    G --> CD
+    CD --> EC2
+    EC2 --> API

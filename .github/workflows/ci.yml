@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile check
+        run: python -m py_compile app.py
+
+      - name: API smoke test
+        run: |
+          python - <<'PY'
+          from app import app
+          client = app.test_client()
+          health = client.get("/api/health")
+          assert health.status_code == 200, health.status_code
+          payload = health.get_json()
+          assert payload.get("ok") is True, payload
+          root = client.get("/")
+          assert root.status_code == 200, root.status_code
+          join = client.get("/join")
+          assert join.status_code == 200, join.status_code
+          print("Smoke tests passed")
+          PY

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font: 700 44px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .section { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .label { font: 600 17px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 500 14px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .group { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; rx: 20; ry: 20; }
+      .node { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; rx: 14; ry: 14; }
+      .service { fill: #ecfeff; stroke: #0891b2; stroke-width: 2; rx: 14; ry: 14; }
+      .store { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; rx: 14; ry: 14; }
+      .devops { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2; rx: 14; ry: 14; }
+      .arrow { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+      .arrow2 { stroke: #475569; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+      .flow { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="900" fill="#f1f5f9"/>
+  <text x="60" y="72" class="title">QuizCloud Live - System Architecture</text>
+
+  <!-- Clients -->
+  <rect x="50" y="120" width="360" height="430" class="group"/>
+  <text x="75" y="160" class="section">Client Devices</text>
+
+  <rect x="80" y="190" width="300" height="100" class="node"/>
+  <text x="100" y="228" class="label">Host Browser</text>
+  <text x="100" y="252" class="sub">index.html + host.js</text>
+
+  <rect x="80" y="320" width="300" height="100" class="node"/>
+  <text x="100" y="358" class="label">Player Browser / Phone</text>
+  <text x="100" y="382" class="sub">player.html + player.js</text>
+
+  <rect x="80" y="450" width="300" height="70" class="node"/>
+  <text x="100" y="493" class="label">More Players</text>
+
+  <!-- Backend -->
+  <rect x="470" y="120" width="460" height="430" class="group"/>
+  <text x="495" y="160" class="section">Application Layer</text>
+
+  <rect x="510" y="210" width="380" height="130" class="service"/>
+  <text x="535" y="258" class="label">Flask API Server (app.py)</text>
+  <text x="535" y="282" class="sub">REST endpoints + quiz logic + polling responses</text>
+
+  <rect x="510" y="370" width="170" height="140" class="store"/>
+  <text x="530" y="414" class="label">In-Memory</text>
+  <text x="530" y="437" class="sub">rooms</text>
+  <text x="530" y="458" class="sub">players</text>
+  <text x="530" y="479" class="sub">progress</text>
+
+  <rect x="720" y="370" width="170" height="140" class="store"/>
+  <text x="740" y="414" class="label">Persistent</text>
+  <text x="740" y="437" class="sub">data/results.json</text>
+  <text x="740" y="458" class="sub">final quiz history</text>
+
+  <!-- Data -->
+  <rect x="980" y="120" width="260" height="200" class="group"/>
+  <text x="1005" y="160" class="section">Data</text>
+  <rect x="1015" y="190" width="190" height="100" class="store"/>
+  <text x="1035" y="230" class="label">Question Bank</text>
+  <text x="1035" y="254" class="sub">data/questions.json</text>
+
+  <!-- DevOps -->
+  <rect x="50" y="590" width="1190" height="250" class="group"/>
+  <text x="75" y="630" class="section">DevOps / Deployment</text>
+
+  <rect x="80" y="670" width="190" height="120" class="devops"/>
+  <text x="98" y="720" class="label">GitHub Repository</text>
+  <text x="98" y="744" class="sub">source control</text>
+
+  <rect x="300" y="670" width="190" height="120" class="devops"/>
+  <text x="318" y="710" class="label">GitHub Actions CI</text>
+  <text x="318" y="734" class="sub">compile + API smoke tests</text>
+
+  <rect x="520" y="670" width="190" height="120" class="devops"/>
+  <text x="538" y="705" class="label">Container CI</text>
+  <text x="538" y="729" class="sub">docker build</text>
+  <text x="538" y="750" class="sub">health-check /api/health</text>
+
+  <rect x="740" y="670" width="190" height="120" class="devops"/>
+  <text x="758" y="705" class="label">GitHub Actions CD</text>
+  <text x="758" y="729" class="sub">SSH deploy workflow</text>
+  <text x="758" y="750" class="sub">pull + restart service</text>
+
+  <rect x="960" y="670" width="250" height="120" class="devops"/>
+  <text x="980" y="706" class="label">AWS EC2 / VM</text>
+  <text x="980" y="730" class="sub">gunicorn + systemd service (quizcloud)</text>
+  <text x="980" y="754" class="sub">serves Flask app publicly</text>
+
+  <!-- Arrows: clients to backend -->
+  <path d="M380 240 L510 240" class="arrow"/>
+  <path d="M380 370 L510 275" class="arrow"/>
+  <path d="M380 485 L510 305" class="arrow"/>
+  <text x="410" y="220" class="flow">HTTP polling</text>
+
+  <!-- Backend internals -->
+  <path d="M640 340 L595 370" class="arrow2"/>
+  <path d="M760 340 L805 370" class="arrow2"/>
+  <path d="M890 250 L1015 240" class="arrow2"/>
+  <text x="818" y="230" class="flow">reads</text>
+  <text x="775" y="360" class="flow">writes final results</text>
+
+  <!-- DevOps arrows -->
+  <path d="M270 730 L300 730" class="arrow"/>
+  <path d="M270 745 L520 745" class="arrow"/>
+  <path d="M710 730 L740 730" class="arrow"/>
+  <path d="M930 730 L960 730" class="arrow"/>
+  <text x="330" y="655" class="flow">push / PR</text>
+  <text x="565" y="655" class="flow">container validation</text>
+  <text x="788" y="655" class="flow">main branch</text>
+  <text x="1035" y="655" class="flow">auto deploy</text>
+
+  <!-- Deployed app relation -->
+  <path d="M1085 670 L820 510" class="arrow"/>
+  <text x="930" y="565" class="flow">hosts</text>
+</svg>

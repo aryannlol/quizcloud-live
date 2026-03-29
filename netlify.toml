@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/join"
+  to = "/player.html"
+  status = 200
+
+# Replace the backend domain below with your live Flask API domain (EC2/public DNS).
+[[redirects]]
+  from = "/api/*"
+  to = "https://REPLACE_WITH_BACKEND_DOMAIN/api/:splat"
+  status = 200
+  force = true

@@ -1,0 +1,9 @@
+node_modules/
+.env
+npm-debug.log*
+__pycache__/
+*.pyc
+*.log
+tmp_extract/
+tmp_server_out.log
+tmp_server_err.log

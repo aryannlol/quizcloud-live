@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Which AWS service is best suited for hosting the Node.js application server in this project?",
+    "options": ["Amazon EC2", "Amazon S3", "Amazon Route 53", "AWS Glue"],
+    "correctIndex": 0
+  },
+  {
+    "question": "What enables instant synchronization between host and players in the quiz app?",
+    "options": ["HTTP polling only", "Socket.io over WebSocket", "FTP", "Email notifications"],
+    "correctIndex": 1
+  },
+  {
+    "question": "Which CI/CD tool from GitHub automates build and deployment workflows?",
+    "options": ["GitHub Pages", "GitHub Actions", "Git LFS", "GitHub Gist"],
+    "correctIndex": 1
+  },
+  {
+    "question": "Where should final quiz scores be stored for persistence?",
+    "options": ["Browser localStorage only", "Amazon RDS / MySQL", "Socket memory only", "A screenshot"],
+    "correctIndex": 1
+  },
+  {
+    "question": "What is the main DevOps benefit of automated deployment in this case study?",
+    "options": ["Longer downtime", "Manual updates every time", "Faster and repeatable releases", "No testing needed"],
+    "correctIndex": 2
+  }
+]

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizCloud Live Host</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Host Console</p>
+        <h1>QuizCloud Live</h1>
+        <p class="subtext">
+          Build the quiz, open the room, watch player progress, and manage the live session from one clean host dashboard.
+        </p>
+      </div>
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <span id="connection-status">Ready</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="host-setup-view" class="host-setup-layout">
+        <div class="card host-builder-card">
+          <div class="panel-head">
+            <div>
+              <h2>Create a Quiz Room</h2>
+              <p>Set host details and build the quiz before anyone joins.</p>
+            </div>
+          </div>
+
+          <form id="host-form" class="form-stack">
+            <label>
+              Host name
+              <input id="host-name" type="text" maxlength="20" placeholder="Aryan" required>
+            </label>
+            <label>
+              Quiz title
+              <input id="quiz-title" type="text" maxlength="40" placeholder="Cloud and DevOps Challenge" required>
+            </label>
+
+            <div class="builder-head">
+              <div>
+                <h3>Quiz Questions</h3>
+                <p>Add your own questions. Nothing will silently fall back.</p>
+              </div>
+              <button id="add-question-btn" type="button" class="secondary-btn">Add Question</button>
+            </div>
+
+            <div class="subject-row">
+              <label>
+                Quick Subject Pack
+                <select id="subject-select" class="answer-select">
+                  <option value="cloud_devops">Cloud & DevOps</option>
+                  <option value="networking">Computer Networking</option>
+                  <option value="web_basics">Web Basics</option>
+                  <option value="data_science">Data Science</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="question-validation" class="validation-box hidden"></div>
+            <div id="question-builder" class="question-builder"></div>
+            <button type="submit" class="primary-btn">Create Room</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="host-view" class="dashboard hidden">
+        <div class="dashboard-main">
+          <div class="card">
+            <div class="room-strip">
+              <div>
+                <span class="label">Quiz</span>
+                <strong id="host-quiz-title">Quiz Title</strong>
+              </div>
+              <div>
+                <span class="label">Room Code</span>
+                <strong id="host-room-code">------</strong>
+              </div>
+              <div>
+                <span class="label">Status</span>
+                <strong id="host-status">Waiting</strong>
+              </div>
+            </div>
+
+            <div class="host-action-row">
+              <button id="host-start-btn" class="primary-btn">Start Quiz</button>
+              <button id="host-end-btn" class="ghost-btn">End Quiz</button>
+            </div>
+
+            <div class="question-card host-question-card">
+              <div class="question-meta">
+                <span id="host-question-progress">0 / 0 players finished</span>
+                <span id="host-question-timer">0 Qs</span>
+              </div>
+              <h3 id="host-question-text">Waiting for players to join.</h3>
+              <div id="host-options-grid" class="options-grid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>Live Player Progress</h2>
+                <p>Each player now progresses independently.</p>
+              </div>
+              <div class="metric-pill">
+                <strong id="answered-count">0</strong>
+                <span id="metric-label">finished</span>
+              </div>
+            </div>
+            <div id="host-player-grid" class="host-player-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>Share Join Link</h2>
+                <p>Send this dedicated player link to everyone.</p>
+              </div>
+            </div>
+            <div class="qr-share-block">
+              <div class="qr-card">
+                <img id="join-qr-image" class="qr-image" alt="QR code for joining this room">
+              </div>
+              <div class="qr-copy">
+                <p class="share-note">Players can scan this QR from their phone camera to open the join page instantly.</p>
+              </div>
+            </div>
+            <div class="share-link-wrap">
+              <input id="share-link" class="share-link-input" type="text" readonly value="">
+              <div class="share-actions">
+                <button id="copy-link-btn" type="button" class="secondary-btn">Copy Link</button>
+                <button id="share-link-btn" type="button" class="primary-btn">Share</button>
+              </div>
+            </div>
+            <p id="share-link-note" class="share-note">
+              Open the host page using your laptop IP before sharing, so phones get a usable join link.
+            </p>
+          </div>
+        </div>
+
+        <aside class="dashboard-side">
+          <div class="card side-card">
+            <div class="panel-head">
+              <div>
+                <h2>Waiting Room</h2>
+                <p id="waiting-room-count">0 players joined</p>
+              </div>
+            </div>
+            <div id="waiting-room-list" class="leaderboard-list"></div>
+          </div>
+
+          <div class="card side-card">
+            <div class="panel-head">
+              <div>
+                <h2>Leaderboard</h2>
+                <p id="host-player-count">0 players</p>
+              </div>
+            </div>
+            <div id="host-leaderboard" class="leaderboard-list"></div>
+          </div>
+
+          <div class="card side-card">
+            <div class="panel-head">
+              <div>
+                <h2>Host Feed</h2>
+                <p>Session updates</p>
+              </div>
+            </div>
+            <p id="host-message" class="feed-message">Room created. Share the player join link.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="results-view" class="results-layout hidden">
+        <div class="card results-hero">
+          <p class="eyebrow">Final Results</p>
+          <h2 id="results-title">Quiz Finished</h2>
+          <p id="results-subtitle" class="subtext">Here is how everyone performed.</p>
+        </div>
+
+        <div class="results-grid">
+          <div class="card podium-card">
+            <div class="panel-head">
+              <div>
+                <h2>Top Players</h2>
+                <p>Best performers in this round</p>
+              </div>
+            </div>
+            <div id="podium-list" class="podium-list"></div>
+          </div>
+
+          <div class="card final-board-card">
+            <div class="panel-head">
+              <div>
+                <h2>Final Leaderboard</h2>
+                <p id="results-player-count">0 players</p>
+              </div>
+            </div>
+            <div id="results-leaderboard" class="leaderboard-list"></div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="export-csv-btn" type="button" class="secondary-btn">Download Excel (.xls)</button>
+          <button id="results-primary-btn" type="button" class="primary-btn">Create New Room</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+  </div>
+
+  <script src="host.js"></script>
+</body>
+</html>

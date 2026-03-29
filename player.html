@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizCloud Live Player</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Player Join</p>
+        <h1>Join QuizCloud</h1>
+        <p class="subtext">
+          Enter your name, join the room, and take the quiz from your own device at your own pace.
+        </p>
+      </div>
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <span id="connection-status">Ready</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="join-view" class="auth-layout">
+        <div class="card auth-card full-width">
+          <div class="panel-head">
+            <div>
+              <h2>Join as Player</h2>
+              <p>The shared link already carries the room code when available.</p>
+            </div>
+          </div>
+          <div id="join-link-banner" class="join-link-banner hidden">
+            <strong>Joining a shared quiz link</strong>
+            <p>The room code is already filled in. Just enter your name and join.</p>
+          </div>
+          <form id="join-form" class="form-stack">
+            <label>
+              Player name
+              <input id="player-name" type="text" maxlength="20" placeholder="Player 1" required>
+            </label>
+            <label>
+              Room code
+              <input id="room-code" type="text" maxlength="6" placeholder="ABCD12" required>
+            </label>
+            <div class="join-actions">
+              <button type="submit" class="primary-btn">Join Quiz</button>
+              <button id="scan-qr-btn" type="button" class="secondary-btn">Scan QR</button>
+            </div>
+          </form>
+          <div id="scanner-panel" class="scanner-panel hidden">
+            <div class="scanner-head">
+              <strong>QR Scanner</strong>
+              <button id="stop-scan-btn" type="button" class="ghost-btn">Stop</button>
+            </div>
+            <video id="scanner-video" class="scanner-video" autoplay playsinline muted></video>
+            <p id="scanner-hint" class="share-note">Point your camera at the room QR code.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="player-view" class="player-layout hidden">
+        <div class="player-topbar">
+          <div class="player-meta">
+            <span class="label">Room</span>
+            <strong id="player-room-code">------</strong>
+          </div>
+          <div class="player-meta">
+            <span class="label">Score</span>
+            <strong id="player-score">0 pts</strong>
+          </div>
+          <div class="player-meta">
+            <span class="label">Question</span>
+            <strong id="player-question-progress">0 / 0</strong>
+          </div>
+        </div>
+
+        <div class="player-card-wrap">
+          <div class="card player-question-shell">
+            <div class="question-meta">
+              <span id="player-status">Waiting for the host to start.</span>
+              <span id="player-question-timer">20s</span>
+            </div>
+            <h2 id="player-question-text">Join a room to begin.</h2>
+            <div id="player-options-grid" class="options-grid"></div>
+            <p id="player-feedback" class="player-feedback">Your screen only shows your own quiz flow.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="results-view" class="results-layout hidden">
+        <div class="card results-hero">
+          <p class="eyebrow">Final Results</p>
+          <h2 id="results-title">Quiz Finished</h2>
+          <p id="results-subtitle" class="subtext">Here is how everyone performed.</p>
+        </div>
+
+        <div class="results-grid">
+          <div class="card podium-card">
+            <div class="panel-head">
+              <div>
+                <h2>Top Players</h2>
+                <p>Best performers in this round</p>
+              </div>
+            </div>
+            <div id="podium-list" class="podium-list"></div>
+          </div>
+
+          <div class="card final-board-card">
+            <div class="panel-head">
+              <div>
+                <h2>Final Leaderboard</h2>
+                <p id="results-player-count">0 players</p>
+              </div>
+            </div>
+            <div id="results-leaderboard" class="leaderboard-list"></div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="results-primary-btn" type="button" class="primary-btn">Go Back</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+  </div>
+
+  <script src="player.js"></script>
+</body>
+</html>

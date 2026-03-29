@@ -1,0 +1,723 @@
+[
+  {
+    "roomCode": "54TL6E",
+    "quizTitle": "BKL",
+    "finishedAt": 1773503412,
+    "players": [
+      {
+        "id": "9d0bb88f-6e84-452b-88bf-8ae35a9efe62",
+        "name": "Acp Pradyuman",
+        "score": 40,
+        "role": "player"
+      },
+      {
+        "id": "0dd83031-a7a6-4e47-b301-9544e9f1cd93",
+        "name": "Sundar",
+        "score": 40,
+        "role": "player"
+      },
+      {
+        "id": "0cc4fd4a-8479-40d6-90ba-b6b5a729ce99",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "54TL6E",
+    "quizTitle": "BKL",
+    "finishedAt": 1773503427,
+    "players": [
+      {
+        "id": "9d0bb88f-6e84-452b-88bf-8ae35a9efe62",
+        "name": "Acp Pradyuman",
+        "score": 40,
+        "role": "player"
+      },
+      {
+        "id": "0dd83031-a7a6-4e47-b301-9544e9f1cd93",
+        "name": "Sundar",
+        "score": 40,
+        "role": "player"
+      },
+      {
+        "id": "0cc4fd4a-8479-40d6-90ba-b6b5a729ce99",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "54TL6E",
+    "quizTitle": "BKL",
+    "finishedAt": 1773503428,
+    "players": [
+      {
+        "id": "9d0bb88f-6e84-452b-88bf-8ae35a9efe62",
+        "name": "Acp Pradyuman",
+        "score": 40,
+        "role": "player"
+      },
+      {
+        "id": "0dd83031-a7a6-4e47-b301-9544e9f1cd93",
+        "name": "Sundar",
+        "score": 40,
+        "role": "player"
+      },
+      {
+        "id": "0cc4fd4a-8479-40d6-90ba-b6b5a729ce99",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "HCB5N2",
+    "quizTitle": "Final Flow",
+    "finishedAt": 1773503608,
+    "players": [
+      {
+        "id": "96cd1040-aefb-444b-a6bd-73886cd6f2f4",
+        "name": "Alice",
+        "score": 0,
+        "role": "player"
+      },
+      {
+        "id": "e7013b2e-9958-4a2c-98ee-35e6dcd47070",
+        "name": "Host",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "AE8FTR",
+    "quizTitle": "BKL",
+    "finishedAt": 1773503756,
+    "players": [
+      {
+        "id": "e4e286cd-30d8-48b0-8a13-460b8d66a135",
+        "name": "Acp Pradyuman",
+        "score": 20,
+        "role": "player"
+      },
+      {
+        "id": "a336ea02-c94f-406c-9c20-529e6a0603c9",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "9Y8GHH",
+    "quizTitle": "BKL",
+    "finishedAt": 1773504083,
+    "players": [
+      {
+        "id": "f8dc80de-135b-4647-9ef4-426175124a30",
+        "name": "Sundar",
+        "score": 30,
+        "role": "player"
+      },
+      {
+        "id": "7024b807-bef5-49fd-9251-e0cf8944baad",
+        "name": "Acp Pradyuman",
+        "score": 20,
+        "role": "player"
+      },
+      {
+        "id": "5d47499c-c661-41c3-a20a-6cd4b2be1ee2",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "E4PZ3H",
+    "quizTitle": "BKL",
+    "finishedAt": 1773504535,
+    "players": [
+      {
+        "id": "daeb05d2-7548-479e-9e82-7b72509174cb",
+        "name": "Acp Pradyuman",
+        "score": 10,
+        "role": "player"
+      },
+      {
+        "id": "31816a73-1134-4b26-80c0-46b06385d866",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "REFJW9",
+    "quizTitle": "BKL",
+    "finishedAt": 1773504632,
+    "players": [
+      {
+        "id": "5284f569-8be9-4542-a0c7-9ffccf947540",
+        "name": "Acp Pradyuman",
+        "score": 10,
+        "role": "player"
+      },
+      {
+        "id": "dd47bc6f-94f4-428e-9a20-e7be37f0f8bb",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "K8NA4R",
+    "quizTitle": "BKL",
+    "finishedAt": 1773504715,
+    "players": [
+      {
+        "id": "cae575b7-9288-43bd-b185-3d9961d01084",
+        "name": "Sundar",
+        "score": 30,
+        "role": "player"
+      },
+      {
+        "id": "38b57417-eb9a-407a-b2d8-a7ab374aece2",
+        "name": "Acp Pradyuman",
+        "score": 10,
+        "role": "player"
+      },
+      {
+        "id": "784b9b73-30d4-4883-909e-82fd45997802",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "EESZ7H",
+    "quizTitle": "BKL",
+    "finishedAt": 1773504988,
+    "players": [
+      {
+        "id": "72b9375a-98ec-49a8-ae9b-29eefe7b4924",
+        "name": "Acp Pradyuman",
+        "score": 30,
+        "role": "player"
+      },
+      {
+        "id": "41030204-a928-4205-b086-e09691cb60b8",
+        "name": "Sundar",
+        "score": 20,
+        "role": "player"
+      },
+      {
+        "id": "d388b982-963e-4cf8-9eb5-4a13dcd3fd10",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "8B7CRW",
+    "quizTitle": "BKL",
+    "finishedAt": 1773506362,
+    "players": [
+      {
+        "id": "baf9bec4-d179-4151-b0cf-ab4025b1f06d",
+        "name": "Sundar",
+        "score": 20,
+        "role": "player",
+        "currentQuestionIndex": 3,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": false,
+        "lastAnswerState": "wrong",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773506353.8618717
+      },
+      {
+        "id": "3d59e9d1-523b-49e1-b193-efbffde813c0",
+        "name": "Acp Pradyuman",
+        "score": 0,
+        "role": "player",
+        "currentQuestionIndex": 3,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": false,
+        "lastAnswerState": "wrong",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773506362.7623403
+      },
+      {
+        "id": "63d45317-4d6c-4e49-b638-0eb464bbda57",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "BXK79Z",
+    "quizTitle": "Host closes",
+    "finishedAt": 1773506536,
+    "players": [
+      {
+        "id": "a62c2d38-78a0-402b-bda9-367b3dc35625",
+        "name": "A",
+        "score": 0,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": null,
+        "lastAnswerState": "question",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773506536.258559
+      },
+      {
+        "id": "eed165c9-944b-439e-85b5-482261ba6b1b",
+        "name": "Host",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "CA8JM2",
+    "quizTitle": "BKL",
+    "finishedAt": 1773506746,
+    "players": [
+      {
+        "id": "372b4779-5509-49ba-ae2c-9a4e69ff9ba6",
+        "name": "Acp Pradyuman",
+        "score": 30,
+        "role": "player",
+        "currentQuestionIndex": 3,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773506746.2277548
+      },
+      {
+        "id": "a0979ab9-48a2-4b53-8d52-4de4f5539f20",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "YBR2RJ",
+    "quizTitle": "BKL",
+    "finishedAt": 1773506915,
+    "players": [
+      {
+        "id": "f287608f-72b1-40cc-b275-0e0cf9c910d3",
+        "name": "Acp Pradyuman",
+        "score": 30,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773506907.2645218
+      },
+      {
+        "id": "fb353e2b-880f-4883-ab3e-9d04a461538b",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      },
+      {
+        "id": "0429ae51-0b54-4552-ae41-7e256abeef7f",
+        "name": "Sundar",
+        "score": 0,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": false,
+        "lastAnswerState": "wrong",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773506915.6344082
+      }
+    ]
+  },
+  {
+    "roomCode": "DDX3X5",
+    "quizTitle": "BKL",
+    "finishedAt": 1773507050,
+    "players": [
+      {
+        "id": "53689021-abb8-4290-8dbd-c23c0eb9b272",
+        "name": "Sundar",
+        "score": 20,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773507050.3215134
+      },
+      {
+        "id": "f7a4a3b9-83fd-4970-9d58-a3c98271699a",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "DBGUQE",
+    "quizTitle": "BKL",
+    "finishedAt": 1773507190,
+    "players": [
+      {
+        "id": "818ef533-f173-4da0-89ec-5264c1c882b9",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      },
+      {
+        "id": "b1e3da61-839d-4a2c-91f0-e5e6874ee7eb",
+        "name": "Sundar",
+        "score": 0,
+        "role": "player",
+        "currentQuestionIndex": 0,
+        "phase": "waiting",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": null,
+        "lastAnswerState": "waiting",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": null
+      }
+    ]
+  },
+  {
+    "roomCode": "7GNH8X",
+    "quizTitle": "BKL",
+    "finishedAt": 1773507267,
+    "players": [
+      {
+        "id": "f5949a9e-f446-4b1a-86d7-75c865eab7f3",
+        "name": "Sundar",
+        "score": 40,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773507240.2740567
+      },
+      {
+        "id": "820d16a7-a9e7-48b0-8a2f-f640a81dad6b",
+        "name": "Acp Pradyuman",
+        "score": 20,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773507263.071913
+      },
+      {
+        "id": "698b56dc-2af7-482f-87f6-1be5ef664d6b",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "JPZ7JU",
+    "quizTitle": "BKL",
+    "finishedAt": 1773507882,
+    "players": [
+      {
+        "id": "bb2dc6bb-4f22-4fd7-8374-fd41bc6a15af",
+        "name": "Acp Pradyuman",
+        "score": 30,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": false,
+        "lastAnswerState": "wrong",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773507877.4615483
+      },
+      {
+        "id": "8027c9ac-f2d1-4988-97da-c80c839a8cf7",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "PXLGXC",
+    "quizTitle": "BKL",
+    "finishedAt": 1773508267,
+    "players": [
+      {
+        "id": "9ab7664f-fc41-4bc1-8ce4-a3c359128e63",
+        "name": "Acp Pradyuman",
+        "score": 30,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773508263.2475913
+      },
+      {
+        "id": "3d629842-207c-4f1b-b0fa-c5adad4734f6",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "HH4CEP",
+    "quizTitle": "BKL",
+    "finishedAt": 1773508724,
+    "players": [
+      {
+        "id": "8f873797-935b-4f27-8430-1fa8622d849a",
+        "name": "Acp Pradyuman",
+        "score": 20,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": false,
+        "lastAnswerState": "wrong",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773508711.7589114
+      },
+      {
+        "id": "1c71a7b1-aacf-4eac-809e-6c2a7f91f837",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "B2EQWW",
+    "quizTitle": "BKL",
+    "finishedAt": 1773508986,
+    "players": [
+      {
+        "id": "a1804cdd-7197-4a38-9cf5-89e6eda322f7",
+        "name": "Acp Pradyuman",
+        "score": 30,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1773508975.0982697
+      },
+      {
+        "id": "c0bc6912-2193-4e16-9381-faa324bbb055",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "PW34EP",
+    "quizTitle": "cloud and devops",
+    "finishedAt": 1774258520,
+    "players": [
+      {
+        "id": "16f07db8-d711-4b0d-930f-b1e867165ab9",
+        "name": "Aryan",
+        "score": 30,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1774258511.8911653
+      },
+      {
+        "id": "d3b858cd-452c-49f9-a195-fff10b6c4290",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "K8YF2V",
+    "quizTitle": "cloud and devops",
+    "finishedAt": 1774285642,
+    "players": [
+      {
+        "id": "5e089e0a-1e93-479c-aea3-d894fef7748c",
+        "name": "Ramsundar",
+        "score": 50,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1774285632.1523786
+      },
+      {
+        "id": "e60f8aee-4bef-4c42-82fc-aaa0fc858807",
+        "name": "Aryan",
+        "score": 40,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1774285622.2076328
+      },
+      {
+        "id": "207104db-e446-42ee-806c-37088b6c8a87",
+        "name": "Laudu",
+        "score": 30,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1774285621.0166037
+      },
+      {
+        "id": "f9566c82-4c10-47b2-83bc-c5c9b175093b",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "PC63EE",
+    "quizTitle": "cloud and devops",
+    "finishedAt": 1774285946,
+    "players": [
+      {
+        "id": "4e5cb07b-db29-4c47-93d5-23167b7f8dd3",
+        "name": "Acp Pradyuman",
+        "score": 0,
+        "role": "player",
+        "currentQuestionIndex": 0,
+        "phase": "waiting",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": null,
+        "lastAnswerState": "waiting",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": null
+      },
+      {
+        "id": "696ffbf9-a267-4427-8db1-cfef2df448a5",
+        "name": "ARYAN SIR",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  },
+  {
+    "roomCode": "UTPCDG",
+    "quizTitle": "cloud and devops",
+    "finishedAt": 1774802098,
+    "players": [
+      {
+        "id": "7c6f93a2-1f8b-43c0-aff5-7a778c6c13fe",
+        "name": "Acp Pradyuman",
+        "score": 40,
+        "role": "player",
+        "currentQuestionIndex": 5,
+        "phase": "completed",
+        "selectedAnswer": null,
+        "lastAnswerCorrect": true,
+        "lastAnswerState": "correct",
+        "questionStartedAt": null,
+        "questionEndsAt": null,
+        "feedbackEndsAt": null,
+        "completedAt": 1774802091.51152
+      },
+      {
+        "id": "27dcffbf-184a-4c3a-9fdc-9d9625ed4a58",
+        "name": "ARYAN",
+        "score": 0,
+        "role": "host"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[Unit]
+Description=QuizCloud Flask Service
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/cloud-project
+Environment=PORT=5000
+ExecStart=/home/ubuntu/cloud-project/.venv/bin/gunicorn app:app --bind 0.0.0.0:5000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
